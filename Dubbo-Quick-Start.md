@@ -1,7 +1,6 @@
 *  #####  cd  https://github.com/yu199195/myth/tree/master/myth-demo/myth-demo-dubbo
 
-*  #####  Modifiy application.yml on Indicator Item  And Modifiy you jdbc url And choose you Message Oriented Middleware
-
+*  #####  在指标项上修改application.yml并修改你的jdbc url并选择你的面向消息的中间件
      ```yml
      spring:
        datasource:
@@ -33,8 +32,9 @@
       #    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       #     value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
       ```
-*  #####  Modifiy applicationContext.xml on Indicator Item And choose repositorySupport and modifiy it
-    * ### If you use database compensation , You have to create a new database  for example：myth
+*  #####  修改 applicationContext.xml on Indicator Item And choose repositorySupport and modifiy it
+    * ### 如果你使用 数据库补偿, 你必须创建一个数据库，如：myth
+
      ```xml
      <context:component-scan base-package="com.github.myth.*"/>
    <aop:aspectj-autoproxy expose-proxy="true"/>
@@ -58,7 +58,7 @@
    </bean>
      ```
 
-* #####  Modifiy spring-dubbo.xml on Indicator Item And  modifiy zookeeper url
+* #####  修改 spring-dubbo.xml 和 zookeeper url
    
     ```xml
    <dubbo:application name="account-service"/>
@@ -70,14 +70,14 @@
   <dubbo:service interface="com.github.myth.demo.dubbo.account.api.service.AccountService"
                  ref="accountService"/>
    ```
-*  #####  run  DubboAccountApplication.java
+*  #####  运行 DubboAccountApplication.java
 
-*  #####  run  DubboInventoryApplication.java
+*  #####  运行  DubboInventoryApplication.java
 
-*  #####  run  DubboOrderApplication.java  
-     ### this mq sender so befer:
+*  #####  运行  DubboOrderApplication.java  
+     ###  mq sender 前需要这样配置 :
 
-    * ####   in applicationContext.xml  choose import you mq sender config  
+    * ####   在 applicationContext.xml  选择导入  mq sender 的配置文件
 
       ```xml
       <import resource="spring-rocketmq.xml"/>
@@ -86,7 +86,7 @@
       <!--<import resource="spring-activemq.xml"/>-->
       ```
 
-   *  ####  modifiy you mq config for example
+   *  ####  修改mq 的配置：
 
      ```xml
        <bean id="defaultMQProducer" class="org.apache.rocketmq.client.producer.DefaultMQProducer"
